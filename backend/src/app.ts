@@ -14,7 +14,7 @@ import type {Response,Request,NextFunction} from 'express'
 dotenv.config();
  
 const app=express();
-app.set('trust proxy', 1);
+app.set('trust proxy', 2);
 app.use(cors({
    credentials:true,
    origin:process.env.FRONTEND_URL,
@@ -23,6 +23,7 @@ app.use(express.json());
 app.use(express.urlencoded({extended:true}))
 app.use(loggerMiddleware)
 app.use(session({
+   proxy:true,
    resave:false,
    secret:process.env.SESSION_SECRET!,
     store: MongoStore.create({
