@@ -4,6 +4,7 @@ import {Authentication} from '../middlewares/authMiddleware.js'
 import {githubController} from '../controllers/github.Controller.js'
 import {logicController} from '../controllers/logicController.js'
 import {helperController} from '../controllers/helpController.js'
+import {issueSortController} from '../controllers/issueSortController.js'
 const Router = express.Router();
 
 Router.get('/auth/github',passport.authenticate('github',{
@@ -26,6 +27,7 @@ Router.get('/current_user',Authentication,(req, res) => {
  
 Router.get('/repos/',Authentication,githubController)
 Router.post('/analyze/:repoName',Authentication,logicController)
+Router.post('/suggested/:owner/:repo/issues', Authentication, issueSortController);
 Router.post('/Aihelp',Authentication,helperController)
 
 export default Router;
