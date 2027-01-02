@@ -6,7 +6,7 @@ const apiKey=process.env.GEMINI_API_KEY
 if (!apiKey) {
     throw new Error("GEMINI_API_KEY is not defined in environment variables.");
 }
-export let  repoResponse:typeof AnalysisSchema;
+ 
 const genAI = new GoogleGenerativeAI(apiKey);
 interface DecodedFile {
     fileName: string;
@@ -25,6 +25,8 @@ interface DecodedFile {
   ).length(3)
 });
  
+export type AnalysisResult = z.infer<typeof AnalysisSchema>;
+export let repoResponse: AnalysisResult | null = null;
  
  export const contentToGemini=async(userGithubCode:string)=>{
         const model = genAI.getGenerativeModel({
